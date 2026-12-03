@@ -1,0 +1,8 @@
+{
+ "siteler": {
+  "https://sinyal.hlradar.duckdns.org/health": {},
+  "https://hlradar.duckdns.org/api/health": {},
+  "https://ofis.hlradar.duckdns.org/api/saglik": {}
+ },
+ "canliNot": 1796329568728
+}
