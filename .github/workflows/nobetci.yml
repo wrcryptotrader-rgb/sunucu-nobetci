@@ -1,0 +1,37 @@
+name: nobetci
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      deneme:
+        description: 'Deneme mesajı gönder'
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: nobetci
+  cancel-in-progress: false
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Siteleri kontrol et
+        run: node nobetci.mjs
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          DENEME: ${{ inputs.deneme }}
+      - name: Durumu kaydet
+        if: always()
+        run: |
+          git config user.name "nobetci"
+          git config user.email "nobetci@users.noreply.github.com"
+          git add durum.json
+          if ! git diff --cached --quiet; then git commit -q -m "durum" && git push -q; fi
